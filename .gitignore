@@ -1,0 +1,42 @@
+# Eclipse workspace
+.metadata/
+.settings/
+.project
+.classpath
+
+# Java / Spring Boot
+**/target/
+**/build/
+*.class
+*.log
+
+# IDE files
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.factorypath
+.sts4-cache/
+.vscode/
+
+# React / Node
+**/node_modules/
+**/dist/
+**/build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secret.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
