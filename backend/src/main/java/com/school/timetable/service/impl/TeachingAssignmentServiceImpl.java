@@ -7,6 +7,9 @@ import com.school.timetable.service.TeachingAssignmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -40,6 +43,36 @@ public class TeachingAssignmentServiceImpl implements TeachingAssignmentService 
         TeachingAssignment saved = repository.save(assignment);
 
         return toDto(saved, loadReferenceMaps(List.of(saved)));
+    }
+
+    @Override
+    public TeachingAssignmentDTO updateAssignment(Long id, TeachingAssignmentDTO dto) {
+        TeachingAssignment existing = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Assignment not found with id: " + id));
+
+        if (dto.getSchoolId() != null) {
+            existing.setSchoolId(dto.getSchoolId());
+        }
+        existing.setClassId(dto.getClassId());
+        existing.setSectionId(dto.getSectionId());
+        existing.setSubjectId(dto.getSubjectId());
+        existing.setTeacherId(dto.getTeacherId());
+        existing.setPeriodsPerWeek(dto.getPeriodsPerWeek());
+        existing.setLabRequired(dto.getLabRequired());
+
+        TeachingAssignment updated = repository.save(existing);
+
+        return toDto(updated, loadReferenceMaps(List.of(updated)));
+    }
+
+    @Override
+    public void deleteAssignment(Long id) {
+        if (!repository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Assignment not found with id: " + id);
+        }
+        repository.deleteById(id);
     }
 
     @Override

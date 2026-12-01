@@ -385,6 +385,26 @@ export async function createAssignment(
   }
 }
 
+export async function updateAssignment(
+  id: number,
+  payload: TeachingAssignmentDTO,
+): Promise<TeachingAssignmentDTO> {
+  try {
+    const res = await api.put<TeachingAssignmentDTO>(`/api/assignments/${id}`, payload);
+    return res.data;
+  } catch (e) {
+    throw toApiError(e);
+  }
+}
+
+export async function deleteAssignment(id: number): Promise<void> {
+  try {
+    await api.delete(`/api/assignments/${id}`);
+  } catch (e) {
+    throw toApiError(e);
+  }
+}
+
 export async function listUnavailability(teacherId: number): Promise<TeacherUnavailabilityDTO[]> {
   try {
     const res = await api.get<TeacherUnavailabilityDTO[]>(
