@@ -1,5 +1,6 @@
 package com.school.timetable.engine.builder;
 
+import java.time.format.DateTimeFormatter;
 import com.school.timetable.engine.model.Slot;
 import com.school.timetable.entity.Day;
 import com.school.timetable.entity.Period;
@@ -228,11 +229,22 @@ public class SlotBuilder {
         return slot;
     }
 
+    // private static LocalTime parseTime(String value) {
+    //     if (value == null || value.isBlank()) {
+    //         return null;
+    //     }
+
+    //     return LocalTime.parse(value.trim());
+    // }
+
+    private static final DateTimeFormatter FLEXIBLE_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern("H:mm[:ss]");
+
     private static LocalTime parseTime(String value) {
         if (value == null || value.isBlank()) {
             return null;
         }
 
-        return LocalTime.parse(value.trim());
+        return LocalTime.parse(value.trim(), FLEXIBLE_TIME_FORMATTER);
     }
 }
